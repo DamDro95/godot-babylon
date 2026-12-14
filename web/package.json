@@ -4,7 +4,9 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build"
+    "build": "vite build",
+    "export:test": "godot --headless --path .. -s res://tests/export_scene.gd -- res://main.tscn res://web/test/.out/main.scene.js",
+    "test": "npm run export:test && node --test test/"
   },
   "dependencies": {
     "@babylonjs/core": "^8.0.0",

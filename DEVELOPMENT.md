@@ -198,6 +198,9 @@ Each step lists when it is done.
 it under `NullEngine`, checking node names, hierarchy and transforms; one command
 runs it; CI runs it.
 *Done when:* an exporter change that breaks the scene fails the test.
+**Status: done** (CI deferred until the repo is on GitHub). Run `cd web && npm test`:
+`tests/export_scene.gd` exports `main.tscn` headless to `web/test/.out/`, then
+`web/test/main.scene.test.mjs` loads it in `NullEngine` and checks it.
 
 **1. Size check.** Named imports everywhere; plain asset URLs; production build
 copies referenced assets; measure the starter scene's download size (gzipped)
