@@ -1,0 +1,14 @@
+{
+  "compilerOptions": {
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "target": "ESNext",
+    "checkJs": false,
+    "baseUrl": ".",
+    "paths": {
+      "@babylonjs/*": ["web/node_modules/@babylonjs/*"],
+      "@behaviors/*": ["behaviors/*"]
+    }
+  },
+  "include": ["behaviors/**/*.js", "web/src/**/*.js"]
+}

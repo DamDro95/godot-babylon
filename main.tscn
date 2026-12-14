@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://cv0jnrn5q1aaa"]
+
+[sub_resource type="Environment" id="Environment_7dm0k"]
+background_mode = 1
+background_color = Color(0.12, 0.13, 0.18, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.35, 0.37, 0.45, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ig7tw"]
+albedo_color = Color(0.3, 0.32, 0.36, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_0xm2m"]
+size = Vector2(10, 10)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_h2yge"]
+albedo_color = Color(0.95, 0.55, 0.15, 1)
+roughness = 0.6
+
+[sub_resource type="BoxMesh" id="BoxMesh_1bvp3"]
+
+[node name="Main" type="Node3D" unique_id=1572365483]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1837049577]
+environment = SubResource("Environment_7dm0k")
+
+[node name="Camera" type="Camera3D" parent="." unique_id=722186461]
+transform = Transform3D(1, 0, 0, 0, 0.9396926, 0.34202012, 0, -0.34202012, 0.9396926, 0, 2.5, 6)
+current = true
+
+[node name="Sun" type="DirectionalLight3D" parent="." unique_id=2037602705]
+transform = Transform3D(0.81915206, -0.43938506, 0.36868784, 0, 0.64278764, 0.76604444, -0.57357645, -0.62750685, 0.5265408, 0, 0, 0)
+
+[node name="Ground" type="MeshInstance3D" parent="." unique_id=1298574078]
+material_override = SubResource("StandardMaterial3D_ig7tw")
+mesh = SubResource("PlaneMesh_0xm2m")
+
+[node name="Crate" type="MeshInstance3D" parent="." unique_id=671081143]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
+material_override = SubResource("StandardMaterial3D_h2yge")
+mesh = SubResource("BoxMesh_1bvp3")
+metadata/behavior = "Spin"
+metadata/props = {
+"speed": 1.5
+}
